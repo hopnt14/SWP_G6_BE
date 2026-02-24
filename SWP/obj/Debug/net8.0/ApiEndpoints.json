@@ -36,6 +36,42 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "SWP.Controllers.PayrollController",
+    "Method": "GetPayrollDetail",
+    "RelativePath": "api/payroll/detail",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "periodId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.PayrollController",
+    "Method": "GetLatestPayroll",
+    "RelativePath": "api/payroll/latest",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.PayrollController",
+    "Method": "GetPayrollPeriods",
+    "RelativePath": "api/payroll/periods",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "SWP.Controllers.WeatherForecastController",
     "Method": "Get",
     "RelativePath": "WeatherForecast",
