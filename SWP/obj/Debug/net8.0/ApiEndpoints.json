@@ -1,5 +1,169 @@
 [
   {
+    "ContainingType": "SWP.Controllers.AccountantController",
+    "Method": "CalculateAllSalaries",
+    "RelativePath": "api/accountant/calculate-all",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "periodId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.AccountantController",
+    "Method": "CalculateSalary",
+    "RelativePath": "api/accountant/calculate-salary",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "SWP.BLL.DTOs.Payroll.SalaryCalculationRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.AccountantController",
+    "Method": "ConfirmAllPayments",
+    "RelativePath": "api/accountant/confirm-all",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "periodId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.AccountantController",
+    "Method": "ConfirmPayment",
+    "RelativePath": "api/accountant/confirm-payment/{payrollId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "payrollId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.AccountantController",
+    "Method": "ExportBankFile",
+    "RelativePath": "api/accountant/export-bank-file",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "periodId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.AccountantController",
+    "Method": "ExportPayroll",
+    "RelativePath": "api/accountant/export-payroll",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "periodId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "format",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.AccountantController",
+    "Method": "GetPaymentSummary",
+    "RelativePath": "api/accountant/payment-summary",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "periodId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "status",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.AccountantController",
+    "Method": "GetPayrollSummary",
+    "RelativePath": "api/accountant/payroll-summary",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "periodId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "department",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.AccountantController",
+    "Method": "GetSalaryInputs",
+    "RelativePath": "api/accountant/salary-inputs",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "periodId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "department",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "SWP.Controllers.AttendanceController",
     "Method": "Check",
     "RelativePath": "api/attendance/check",
@@ -33,6 +197,304 @@
         "IsRequired": true
       }
     ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "GetAllBenefitPolicies",
+    "RelativePath": "api/hr/benefit-policies",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "CreateBenefitPolicy",
+    "RelativePath": "api/hr/benefit-policies",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "SWP.BLL.DTOs.HR.CreateBenefitPolicyDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "UpdateBenefitPolicy",
+    "RelativePath": "api/hr/benefit-policies",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "SWP.BLL.DTOs.HR.UpdateBenefitPolicyDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "GetBenefitPolicyById",
+    "RelativePath": "api/hr/benefit-policies/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "DeleteBenefitPolicy",
+    "RelativePath": "api/hr/benefit-policies/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "GetBenefitPolicySummary",
+    "RelativePath": "api/hr/benefit-policies/summary",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "GetDashboardSummary",
+    "RelativePath": "api/hr/dashboard/summary",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "GetEmployeeSalaryById",
+    "RelativePath": "api/hr/employees/{userId}/salary",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "GetAllEmployeesWithSalary",
+    "RelativePath": "api/hr/employees/salary",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "AssignSalaryToEmployee",
+    "RelativePath": "api/hr/employees/salary",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "SWP.BLL.DTOs.HR.AssignSalaryDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "UpdateEmployeeSalary",
+    "RelativePath": "api/hr/employees/salary",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "SWP.BLL.DTOs.HR.UpdateEmployeeSalaryDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "GetSalaryAssignmentSummary",
+    "RelativePath": "api/hr/employees/salary/summary",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "GetAllSalaryPolicies",
+    "RelativePath": "api/hr/salary-policies",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "CreateSalaryPolicy",
+    "RelativePath": "api/hr/salary-policies",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "SWP.BLL.DTOs.HR.CreateSalaryPolicyDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "UpdateSalaryPolicy",
+    "RelativePath": "api/hr/salary-policies",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "SWP.BLL.DTOs.HR.UpdateSalaryPolicyDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "GetSalaryPolicyById",
+    "RelativePath": "api/hr/salary-policies/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.HRController",
+    "Method": "DeleteSalaryPolicy",
+    "RelativePath": "api/hr/salary-policies/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.ManagerController",
+    "Method": "GetCurrentPeriod",
+    "RelativePath": "api/manager/kpi/current-period",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.ManagerController",
+    "Method": "GetEmployeesToEvaluate",
+    "RelativePath": "api/manager/kpi/employees",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.ManagerController",
+    "Method": "SubmitEvaluation",
+    "RelativePath": "api/manager/kpi/evaluation",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "evaluation",
+        "Type": "SWP.BLL.DTOs.Manager.SubmitEvaluationDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.ManagerController",
+    "Method": "GetEmployeeEvaluationDetail",
+    "RelativePath": "api/manager/kpi/evaluation/{assignmentId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "assignmentId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SWP.Controllers.ManagerController",
+    "Method": "GetEvaluationSummary",
+    "RelativePath": "api/manager/kpi/summary",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
     "ReturnTypes": []
   },
   {

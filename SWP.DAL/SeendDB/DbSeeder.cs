@@ -475,6 +475,274 @@ public static class DbSeeder
             }
         }
 
+        // ===============================
+        // 12. EVALUATION PERIODS
+        // ===============================
+        if (!context.EvaluationPeriods.Any(ep => ep.PeriodName == "Q1-2026"))
+        {
+            context.EvaluationPeriods.Add(new EvaluationPeriod
+            {
+                PeriodName = "Q1-2026",
+                Description = "Đánh giá KPI Quý 1 năm 2026",
+                StartDate = new DateOnly(2026, 1, 1),
+                EndDate = new DateOnly(2026, 3, 31),
+                Status = "Active",
+                CreatedBy = "HR01",
+                CreatedAt = DateTime.Now,
+                UpdatedAt = DateTime.Now
+            });
+        }
+
+        if (!context.EvaluationPeriods.Any(ep => ep.PeriodName == "Q4-2025"))
+        {
+            context.EvaluationPeriods.Add(new EvaluationPeriod
+            {
+                PeriodName = "Q4-2025",
+                Description = "Đánh giá KPI Quý 4 năm 2025",
+                StartDate = new DateOnly(2025, 10, 1),
+                EndDate = new DateOnly(2025, 12, 31),
+                Status = "Completed",
+                CreatedBy = "HR01",
+                CreatedAt = DateTime.Now.AddMonths(-3),
+                UpdatedAt = DateTime.Now.AddMonths(-3)
+            });
+        }
+
+        context.SaveChanges();
+
+        // ===============================
+        // 13. EVALUATION CRITERIA
+        // ===============================
+        if (!context.EvaluationCriteria.Any(ec => ec.CriteriaName == "Hoàn thành công việc"))
+        {
+            context.EvaluationCriteria.Add(new EvaluationCriterion
+            {
+                CriteriaName = "Hoàn thành công việc",
+                Description = "Đánh giá mức độ hoàn thành các công việc được giao trong kỳ",
+                MaxScore = 40,
+                IsActive = true,
+                CreatedAt = DateTime.Now
+            });
+        }
+
+        if (!context.EvaluationCriteria.Any(ec => ec.CriteriaName == "Chất lượng code"))
+        {
+            context.EvaluationCriteria.Add(new EvaluationCriterion
+            {
+                CriteriaName = "Chất lượng code",
+                Description = "Đánh giá chất lượng code: clean code, best practices, documentation",
+                MaxScore = 30,
+                IsActive = true,
+                CreatedAt = DateTime.Now
+            });
+        }
+
+        if (!context.EvaluationCriteria.Any(ec => ec.CriteriaName == "Làm việc nhóm"))
+        {
+            context.EvaluationCriteria.Add(new EvaluationCriterion
+            {
+                CriteriaName = "Làm việc nhóm",
+                Description = "Khả năng phối hợp và làm việc cùng team",
+                MaxScore = 20,
+                IsActive = true,
+                CreatedAt = DateTime.Now
+            });
+        }
+
+        if (!context.EvaluationCriteria.Any(ec => ec.CriteriaName == "Sáng tạo và cải tiến"))
+        {
+            context.EvaluationCriteria.Add(new EvaluationCriterion
+            {
+                CriteriaName = "Sáng tạo và cải tiến",
+                Description = "Đề xuất các giải pháp mới, cải tiến quy trình làm việc",
+                MaxScore = 10,
+                IsActive = true,
+                CreatedAt = DateTime.Now
+            });
+        }
+
+        context.SaveChanges();
+
+        // ===============================
+        // 14. EVALUATION CONFIGURATIONS
+        // ===============================
+        var periodQ1 = context.EvaluationPeriods.FirstOrDefault(p => p.PeriodName == "Q1-2026");
+        if (periodQ1 != null)
+        {
+            var criteria1 = context.EvaluationCriteria.FirstOrDefault(c => c.CriteriaName == "Hoàn thành công việc");
+            var criteria2 = context.EvaluationCriteria.FirstOrDefault(c => c.CriteriaName == "Chất lượng code");
+            var criteria3 = context.EvaluationCriteria.FirstOrDefault(c => c.CriteriaName == "Làm việc nhóm");
+            var criteria4 = context.EvaluationCriteria.FirstOrDefault(c => c.CriteriaName == "Sáng tạo và cải tiến");
+
+            if (criteria1 != null && !context.EvaluationConfigurations.Any(ec => ec.PeriodId == periodQ1.PeriodId && ec.CriteriaId == criteria1.CriteriaId))
+            {
+                context.EvaluationConfigurations.Add(new EvaluationConfiguration
+                {
+                    PeriodId = periodQ1.PeriodId,
+                    CriteriaId = criteria1.CriteriaId,
+                    Weight = 40, // 40%
+                    Policy = "Hoàn thành ít nhất 90% công việc được giao",
+                    CreatedAt = DateTime.Now
+                });
+            }
+
+            if (criteria2 != null && !context.EvaluationConfigurations.Any(ec => ec.PeriodId == periodQ1.PeriodId && ec.CriteriaId == criteria2.CriteriaId))
+            {
+                context.EvaluationConfigurations.Add(new EvaluationConfiguration
+                {
+                    PeriodId = periodQ1.PeriodId,
+                    CriteriaId = criteria2.CriteriaId,
+                    Weight = 30, // 30%
+                    Policy = "Code review pass rate >= 90%",
+                    CreatedAt = DateTime.Now
+                });
+            }
+
+            if (criteria3 != null && !context.EvaluationConfigurations.Any(ec => ec.PeriodId == periodQ1.PeriodId && ec.CriteriaId == criteria3.CriteriaId))
+            {
+                context.EvaluationConfigurations.Add(new EvaluationConfiguration
+                {
+                    PeriodId = periodQ1.PeriodId,
+                    CriteriaId = criteria3.CriteriaId,
+                    Weight = 20, // 20%
+                    Policy = "Thường xuyên hỗ trợ và chia sẻ kiến thức với đồng nghiệp",
+                    CreatedAt = DateTime.Now
+                });
+            }
+
+            if (criteria4 != null && !context.EvaluationConfigurations.Any(ec => ec.PeriodId == periodQ1.PeriodId && ec.CriteriaId == criteria4.CriteriaId))
+            {
+                context.EvaluationConfigurations.Add(new EvaluationConfiguration
+                {
+                    PeriodId = periodQ1.PeriodId,
+                    CriteriaId = criteria4.CriteriaId,
+                    Weight = 10, // 10%
+                    Policy = "Đề xuất ít nhất 1 cải tiến có giá trị trong quý",
+                    CreatedAt = DateTime.Now
+                });
+            }
+        }
+
+        context.SaveChanges();
+
+        // ===============================
+        // 15. EVALUATION ASSIGNMENTS
+        // ===============================
+        if (periodQ1 != null)
+        {
+            // Assignment cho EMP01 - Đã hoàn thành
+            if (!context.EvaluationAssignments.Any(ea => ea.PeriodId == periodQ1.PeriodId && ea.EmployeeId == "EMP01"))
+            {
+                var assignment1 = new EvaluationAssignment
+                {
+                    PeriodId = periodQ1.PeriodId,
+                    ManagerId = "MGR01",
+                    EmployeeId = "EMP01",
+                    Status = "Completed",
+                    CreatedAt = DateTime.Now.AddDays(-10),
+                    UpdatedAt = DateTime.Now.AddDays(-2)
+                };
+                context.EvaluationAssignments.Add(assignment1);
+                context.SaveChanges();
+
+                var criteria1 = context.EvaluationCriteria.FirstOrDefault(c => c.CriteriaName == "Hoàn thành công việc");
+                var criteria2 = context.EvaluationCriteria.FirstOrDefault(c => c.CriteriaName == "Chất lượng code");
+                var criteria3 = context.EvaluationCriteria.FirstOrDefault(c => c.CriteriaName == "Làm việc nhóm");
+                var criteria4 = context.EvaluationCriteria.FirstOrDefault(c => c.CriteriaName == "Sáng tạo và cải tiến");
+
+                // Evaluation Details
+                if (criteria1 != null)
+                {
+                    context.EvaluationDetails.Add(new EvaluationDetail
+                    {
+                        AssignmentId = assignment1.AssignmentId,
+                        CriteriaId = criteria1.CriteriaId,
+                        Score = 38,
+                        Comment = "Hoàn thành xuất sắc các công việc được giao, đúng deadline",
+                        CreatedAt = DateTime.Now.AddDays(-2),
+                        UpdatedAt = DateTime.Now.AddDays(-2)
+                    });
+                }
+
+                if (criteria2 != null)
+                {
+                    context.EvaluationDetails.Add(new EvaluationDetail
+                    {
+                        AssignmentId = assignment1.AssignmentId,
+                        CriteriaId = criteria2.CriteriaId,
+                        Score = 29,
+                        Comment = "Code chất lượng cao, tuân thủ coding standards",
+                        CreatedAt = DateTime.Now.AddDays(-2),
+                        UpdatedAt = DateTime.Now.AddDays(-2)
+                    });
+                }
+
+                if (criteria3 != null)
+                {
+                    context.EvaluationDetails.Add(new EvaluationDetail
+                    {
+                        AssignmentId = assignment1.AssignmentId,
+                        CriteriaId = criteria3.CriteriaId,
+                        Score = 18,
+                        Comment = "Làm việc nhóm tốt, thường xuyên hỗ trợ đồng nghiệp",
+                        CreatedAt = DateTime.Now.AddDays(-2),
+                        UpdatedAt = DateTime.Now.AddDays(-2)
+                    });
+                }
+
+                if (criteria4 != null)
+                {
+                    context.EvaluationDetails.Add(new EvaluationDetail
+                    {
+                        AssignmentId = assignment1.AssignmentId,
+                        CriteriaId = criteria4.CriteriaId,
+                        Score = 10,
+                        Comment = "Đề xuất cải tiến quy trình deploy rất hiệu quả",
+                        CreatedAt = DateTime.Now.AddDays(-2),
+                        UpdatedAt = DateTime.Now.AddDays(-2)
+                    });
+                }
+
+                // Evaluation Result
+                context.EvaluationResults.Add(new EvaluationResult
+                {
+                    AssignmentId = assignment1.AssignmentId,
+                    TotalScore = 95, // (38/40*40 + 29/30*30 + 18/20*20 + 10/10*10) = 95%
+                    Conclusion = "Xuất sắc",
+                    ManagerFeedback = "Nguyen Van An có hiệu suất làm việc rất tốt trong quý này. Tiếp tục phát huy!",
+                    SubmittedAt = DateTime.Now.AddDays(-2),
+                    CreatedAt = DateTime.Now.AddDays(-2),
+                    UpdatedAt = DateTime.Now.AddDays(-2)
+                });
+
+                // Evaluation History
+                context.EvaluationHistories.Add(new EvaluationHistory
+                {
+                    AssignmentId = assignment1.AssignmentId,
+                    Action = "Evaluation submitted",
+                    ChangedBy = "MGR01",
+                    OldValue = null,
+                    NewValue = "Completed - Score: 95",
+                    ChangedAt = DateTime.Now.AddDays(-2)
+                });
+            }
+
+            // Assignment cho EMP02 - Chưa đánh giá (Pending)
+            if (!context.EvaluationAssignments.Any(ea => ea.PeriodId == periodQ1.PeriodId && ea.EmployeeId == "EMP02"))
+            {
+                var assignment2 = new EvaluationAssignment
+                {
+                    PeriodId = periodQ1.PeriodId,
+                    ManagerId = "MGR01",
+                    EmployeeId = "EMP02",
+                    Status = "Pending",
+                    CreatedAt = DateTime.Now.AddDays(-10),
+                    UpdatedAt = DateTime.Now.AddDays(-10)
+                };
+                context.EvaluationAssignments.Add(assignment2);
+            }
+        }
+
         context.SaveChanges();
     }
 }
