@@ -328,6 +328,153 @@ public static class DbSeeder
             }
         }
 
+        // ===============================
+        // 10. PAYROLL DATA FOR EMP02 - PERIOD 2026-01
+        // ===============================
+        if (period202601 != null && !context.Payrolls.Any(p => p.UserId == "EMP02" && p.PeriodId == period202601.PeriodId))
+        {
+            var payroll = new Payroll
+            {
+                UserId = "EMP02",
+                PeriodId = period202601.PeriodId,
+                BaseSalary = 12000000m,
+                Otamount = 1500000m,
+                BonusAmount = 0m,
+                PenaltyAmount = 0m,
+                NetSalary = 12950000m,
+                CalculatedBy = "ACC01",
+                PaidAt = DateTime.Now
+            };
+            context.Payrolls.Add(payroll);
+            context.SaveChanges();
+
+            // Thêm PayrollItems
+            context.PayrollItems.AddRange(new[]
+            {
+                new PayrollItem
+                {
+                    PayrollId = payroll.PayrollId,
+                    ItemType = "Allowance",
+                    Description = "Phụ cấp",
+                    Amount = 1200000m
+                },
+                new PayrollItem
+                {
+                    PayrollId = payroll.PayrollId,
+                    ItemType = "Tax",
+                    Description = "Thuế TNCN",
+                    Amount = -2500000m
+                }
+            });
+
+            // Thêm AttendanceSummary
+            if (!context.AttendanceSummaries.Any(a => a.UserId == "EMP02" && a.PeriodId == period202601.PeriodId))
+            {
+                context.AttendanceSummaries.Add(new AttendanceSummary
+                {
+                    UserId = "EMP02",
+                    PeriodId = period202601.PeriodId,
+                    TotalWorkingDays = 22,
+                    TotalWorkingHours = 176m,
+                    TotalOthours = 12m,
+                    LateMinutes = 0,
+                    AbsentDays = 0,
+                    CreatedAt = DateTime.Now
+                });
+            }
+
+            // Thêm KPI Evaluation
+            if (!context.KpiEvaluations.Any(k => k.UserId == "EMP02" && k.PeriodId == period202601.PeriodId))
+            {
+                context.KpiEvaluations.Add(new KpiEvaluation
+                {
+                    UserId = "EMP02",
+                    PeriodId = period202601.PeriodId,
+                    TotalScore = 88m,
+                    BonusAmount = 2400000m,
+                    EvaluatedBy = "MGR01",
+                    CreatedAt = DateTime.Now
+                });
+            }
+        }
+
+        // ===============================
+        // 11. PAYROLL DATA FOR EMP02 - PERIOD 2026-02
+        // ===============================
+        if (period202602 != null && !context.Payrolls.Any(p => p.UserId == "EMP02" && p.PeriodId == period202602.PeriodId))
+        {
+            var payroll = new Payroll
+            {
+                UserId = "EMP02",
+                PeriodId = period202602.PeriodId,
+                BaseSalary = 12000000m,
+                Otamount = 1800000m,
+                BonusAmount = 0m,
+                PenaltyAmount = 0m,
+                NetSalary = 13100000m,
+                CalculatedBy = "ACC01",
+                PaidAt = null // Chưa thanh toán
+            };
+            context.Payrolls.Add(payroll);
+            context.SaveChanges();
+
+            // Thêm PayrollItems
+            context.PayrollItems.AddRange(new[]
+            {
+                new PayrollItem
+                {
+                    PayrollId = payroll.PayrollId,
+                    ItemType = "Allowance",
+                    Description = "Phụ cấp ăn trưa",
+                    Amount = 1000000m
+                },
+                new PayrollItem
+                {
+                    PayrollId = payroll.PayrollId,
+                    ItemType = "Allowance",
+                    Description = "Phụ cấp điện thoại",
+                    Amount = 500000m
+                },
+                new PayrollItem
+                {
+                    PayrollId = payroll.PayrollId,
+                    ItemType = "Tax",
+                    Description = "Thuế TNCN",
+                    Amount = -2850000m
+                }
+            });
+
+            // Thêm AttendanceSummary
+            if (!context.AttendanceSummaries.Any(a => a.UserId == "EMP02" && a.PeriodId == period202602.PeriodId))
+            {
+                context.AttendanceSummaries.Add(new AttendanceSummary
+                {
+                    UserId = "EMP02",
+                    PeriodId = period202602.PeriodId,
+                    TotalWorkingDays = 21,
+                    TotalWorkingHours = 168m,
+                    TotalOthours = 14m,
+                    LateMinutes = 10,
+                    AbsentDays = 0,
+                    CreatedAt = DateTime.Now
+                });
+            }
+
+            // Thêm KPI Evaluation
+            if (!context.KpiEvaluations.Any(k => k.UserId == "EMP02" && k.PeriodId == period202602.PeriodId))
+            {
+                context.KpiEvaluations.Add(new KpiEvaluation
+                {
+                    UserId = "EMP02",
+                    PeriodId = period202602.PeriodId,
+                    TotalScore = 92m,
+                    BonusAmount = 3000000m,
+                    EvaluatedBy = "MGR01",
+                    CreatedAt = DateTime.Now
+                });
+            }
+        }
+
         context.SaveChanges();
     }
 }

@@ -306,3 +306,4 @@ G:\SWP26\SWP_G6_BE\SWP\obj\Debug\net8.0\refint\SWP.dll
 G:\SWP26\SWP_G6_BE\SWP\obj\Debug\net8.0\SWP.pdb
 G:\SWP26\SWP_G6_BE\SWP\obj\Debug\net8.0\SWP.genruntimeconfig.cache
 G:\SWP26\SWP_G6_BE\SWP\obj\Debug\net8.0\ref\SWP.dll
+G:\SWP26\SWP_G6_BE\SWP\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
